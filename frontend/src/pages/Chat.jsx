@@ -2,10 +2,11 @@ import React, { useState, useRef, useEffect } from 'react'
 import API from '../api'
 
 export default function Chat() {
+
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: 'Hello! I am your mental health assistant. You can share anything with me. I am here to listen and support you. 💙'
+      text: 'Hello! I am your caretaker. You can share anything with me. I am here to listen and support you. 💙'
     }
   ])
 
@@ -50,73 +51,48 @@ export default function Chat() {
   return (
     <div className="page-bg">
 
-      <h2 style={{
-        textAlign: 'center',
-        color: 'white',
-        marginBottom: '15px'
-      }}>
-        🤖 AI Mental Health Assistant
-      </h2>
+      {/* 🔥 NEW HEADING */}
+      <h1 className="main-heading"> CalmBuddy❤️‍🩹 </h1>
 
-      <div
-        className="glass"
-        style={{
-          padding: '20px',
-          height: '450px',
-          overflowY: 'auto',
-          marginBottom: '12px'
-        }}
-      >
+      <div className="glass chat-box">
 
-        {messages.map((m, i) => (
-          <div
-            key={i}
-            style={{
-              textAlign: m.role === 'user' ? 'right' : 'left',
-              marginBottom: '10px'
-            }}
-          >
+        <div className="chat-messages">
+          {messages.map((m, i) => (
             <div
-              style={{
-                display: 'inline-block',
-                padding: '10px 14px',
-                borderRadius: '12px',
-                background: m.role === 'user'
-                  ? 'linear-gradient(135deg, #6366f1, #8b5cf6)'
-                  : 'rgba(255,255,255,0.8)',
-                color: m.role === 'user' ? 'white' : '#333',
-                maxWidth: '70%'
-              }}
+              key={i}
+              className={m.role === 'user' ? 'msg user' : 'msg bot'}
             >
               {m.text}
             </div>
-          </div>
-        ))}
+          ))}
 
-        {loading && (
-          <p style={{ color: 'white' }}>Typing...</p>
-        )}
+          {loading && (
+            <div className="msg bot typing">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          )}
 
-        <div ref={bottomRef} />
-      </div>
+          <div ref={bottomRef} />
+        </div>
 
-      <div style={{ display: 'flex', gap: '10px' }}>
-        <input
-          className="input-modern"
-          placeholder="Type message..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') send()
-          }}
-        />
+        <div className="chat-input">
+          <input
+            className="input-modern"
+            placeholder="Type message..."
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') send()
+            }}
+          />
 
-        <button
-          className="btn-modern"
-          onClick={send}
-        >
-          Send
-        </button>
+          <button className="send-btn" onClick={send}>
+            ➤
+          </button>
+        </div>
+
       </div>
 
     </div>

@@ -51,7 +51,7 @@ export default function Journal() {
 
 const styles = {
   page: { padding: '24px', maxWidth: '700px', margin: '0 auto' },
-  title: { color: '#6c63ff', marginBottom: '16px' },
+  title: { color: '#eaeaeaff', marginBottom: '16px' },
   box: { background: 'white', borderRadius: '16px', padding: '24px', marginBottom: '24px', boxShadow: '0 2px 12px rgba(0,0,0,0.08)' },
   textarea: { width: '100%', padding: '12px', border: '1px solid #ddd', borderRadius: '8px', fontSize: '15px', boxSizing: 'border-box', marginBottom: '12px', resize: 'vertical' },
   btn: { width: '100%', padding: '12px', background: '#6c63ff', color: 'white', border: 'none', borderRadius: '8px', fontSize: '15px', cursor: 'pointer' },
